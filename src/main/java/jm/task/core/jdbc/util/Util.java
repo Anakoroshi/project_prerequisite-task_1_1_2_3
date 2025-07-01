@@ -10,15 +10,13 @@ import java.sql.*;
 
 public class Util {
     // set up a database connection
+
+    private Util() {
+
+    }
+
     //JDBC
     public static Connection getConnection() throws SQLException {
-        try (Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/", "root", "urlion12")) {
-            Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery("select * from users");
-            while (resultSet.next()) {
-                System.out.println(resultSet.getString("username"));
-            }
-        }
         return DriverManager.getConnection("jdbc:mysql://localhost:3306/", "root", "urlion12");
     }
 
